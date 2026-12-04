@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editors.cafe | Social Media Growth Partner</title>
+  <meta name="description" content="We help creators, entrepreneurs, and businesses grow through strategic content planning, scripting, video editing, and content management." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #150a35;
+      --bg-2: #190d38;
+      --bg-3: #231440;
+      --surface: #21143d;
+      --surface-2: #2b1a48;
+      --surface-3: #382252;
+      --border: #493463;
+      --input-border: #79629b;
+      --accent: #a577ff;
+      --accent-2: #c7a8ff;
+      --text: #f5f7fc;
+      --muted: #b9aecf;
+      --track: #3b2a59;
+      --font-head: 'Space Grotesk', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+    .eyebrow {
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+    }
+    .h2 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 40px;
+      line-height: 46px;
+      letter-spacing: -0.75px;
+      color: var(--text);
+    }
+    .lead { color: var(--muted); font-size: 18px; line-height: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 9999px;
+      padding: 16px 28px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      box-shadow: 0 0 16px rgba(165,119,255,.18);
+    }
+    .btn-ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+    .icon { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-accent { color: var(--accent); }
+    .icon-muted { color: var(--muted); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(21,10,53,.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+    }
+    .site-header .wrap {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: .3px;
+    }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+    .nav { display: flex; gap: 32px; }
+    .nav a {
+      font-family: var(--font-head);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--muted);
+      transition: color .15s ease;
+    }
+    .nav a:hover { color: var(--text); }
+    .header-cta { padding: 10px 24px; font-size: 14px; }
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background-image: linear-gradient(125deg, var(--bg) 4%, var(--bg-2) 50%, var(--bg-3) 90%);
+      padding: 112px 0;
+    }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-copy { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 7px 15px;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .pill span { font-family: var(--font-head); font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-2); }
+    .hero h1 {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 60px;
+      line-height: 64px;
+      letter-spacing: -1.5px;
+      color: var(--text);
+    }
+    .hero h1 .accent { color: var(--accent-2); }
+    .hero .lead { max-width: 560px; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
+    .hero-note { display: flex; align-items: center; gap: 8px; padding-top: 8px; color: var(--muted); font-size: 14px; }
+
+    .hero-visual { grid-column: 7 / span 6; position: relative; }
+    .monitor {
+      background-image: linear-gradient(133deg, #21143d 4%, #2c1a4b 90%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 17px;
+      box-shadow: 0 0 16px rgba(165,119,255,.18);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .monitor-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 13px;
+    }
+    .monitor-bar .lights { display: flex; align-items: center; gap: 8px; }
+    .light { width: 10px; height: 10px; border-radius: 50%; background: #614b82; }
+    .light.on { background: var(--accent); }
+    .file-name { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--muted); padding-left: 8px; }
+    .badge-mono {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-3);
+      border-radius: 9999px;
+      padding: 4px 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .badge-mono .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .stage { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+    .preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-height: 176px;
+    }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; }
+    .mono-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--muted); }
+    .tag {
+      background: var(--surface);
+      border: 1px solid rgba(165,119,255,.4);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-family: var(--font-head);
+      font-weight: 500;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--accent);
+    }
+    .preview-play { display: flex; justify-content: center; padding: 16px 0; }
+    .play-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(165,119,255,.18);
+    }
+    .caption {
+      margin-top: auto;
+      background: rgba(21,10,53,.9);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 13px 5px;
+      font-family: var(--font-head);
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .caption em { font-style: normal; color: var(--accent-2); }
+    .clips { display: flex; flex-direction: column; gap: 8px; }
+    .clip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .clip-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 1px; color: var(--muted); }
+    .clip.active .clip-label { color: var(--accent); }
+    .clip-track { height: 6px; background: var(--track); border-radius: 9999px; overflow: hidden; }
+    .clip-fill { height: 100%; background: var(--accent); border-radius: 9999px; }
+    .clip-fill.muted { background: var(--muted); }
+
+    /* ---------- Stats ---------- */
+    .stats { background: var(--bg); padding: 112px 0 96px; }
+    .stats-head { max-width: 768px; display: flex; flex-direction: column; gap: 16px; }
+    .stats-head .h2 { margin-top: 0; }
+    .stats-card {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .stat { padding: 32px; text-align: left; }
+    .stat + .stat { border-left: 1px solid var(--border); }
+    .stat-num {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 54px;
+      color: var(--accent);
+      letter-spacing: -1px;
+    }
+    .stat-label { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+    /* ---------- Lead form ---------- */
+    .lead-section { background: var(--bg); padding: 112px 0; }
+    .lead-section .wrap {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 48px;
+      align-items: start;
+    }
+    .lead-copy { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 24px; }
+    .lead-copy .h2 { font-size: 40px; }
+    .engine {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .engine-head { display: flex; align-items: center; justify-content: space-between; }
+    .engine-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .engine-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      height: 48px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .trust { display: flex; gap: 16px; align-items: center; padding-top: 8px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; }
+
+    .lead-card {
+      grid-column: 6 / span 7;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 33px;
+    }
+    .form { display: flex; flex-direction: column; gap: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 14px; color: var(--text); }
+    .field input {
+      background: var(--bg);
+      border: 1px solid var(--input-border);
+      border-radius: 12px;
+      padding: 16px 17px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s ease, box-shadow .15s ease;
+      width: 100%;
+    }
+    .field input::placeholder { color: rgba(185,174,207,.88); }
+    .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(165,119,255,.2); }
+    .form .btn { width: 100%; justify-content: center; margin-top: 8px; }
+    .form-note { text-align: center; color: var(--muted); font-size: 14px; }
+    .form-status { font-size: 14px; text-align: center; min-height: 22px; }
+    .form-status.ok { color: var(--accent-2); }
+    .form-status.err { color: #ff9ab3; }
+
+    /* ---------- ₹1 audit ---------- */
+    .audit {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 113px 0;
+    }
+    .audit-head { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+    .audit-head .lead { max-width: 768px; }
+    .offer {
+      margin-top: 48px;
+      background-image: linear-gradient(136deg, var(--surface) 4%, #322050 90%);
+      border: 1px solid rgba(165,119,255,.5);
+      border-radius: 24px;
+      padding: 49px;
+      box-shadow: 0 0 16px rgba(165,119,255,.18);
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+    .offer-left { grid-column: 1 / span 7; display: flex; flex-direction: column; gap: 24px; }
+    .offer-price { display: flex; align-items: center; gap: 16px; }
+    .price {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 60px;
+      line-height: 64px;
+      letter-spacing: -1.5px;
+      color: var(--accent);
+    }
+    .offer-kicker { font-family: var(--font-head); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
+    .checklist-title { font-family: var(--font-head); font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); }
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 16px; }
+    .checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 26px; }
+    .checklist li svg { color: var(--accent); margin-top: 3px; }
+    .offer-cta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 8px; }
+    .offer-cta small { color: var(--muted); font-size: 14px; }
+    .offer-right { grid-column: 8 / span 5; }
+    .scorecard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 21px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 13px;
+    }
+    .sc-title { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 600; font-size: 18px; }
+    .sc-title svg { color: var(--accent); }
+    .bars { display: flex; flex-direction: column; gap: 14px; }
+    .bar-row { display: flex; flex-direction: column; gap: 6px; }
+    .bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--muted); }
+    .bar-meta strong { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+    .bar-meta strong.plain { color: var(--text); }
+    .bar-track { height: 8px; background: var(--track); border-radius: 9999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 9999px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .chart {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chart-head { display: flex; justify-content: space-between; align-items: center; }
+    .chart-bars { height: 64px; display: flex; align-items: flex-end; gap: 8px; }
+    .chart-bars span { flex: 1; border-radius: 6px; background: var(--track); }
+    .chart-bars span.m1 { background: rgba(165,119,255,.4); }
+    .chart-bars span.m2 { background: rgba(165,119,255,.7); }
+    .chart-bars span.m3 { background: var(--accent); }
+
+    /* ---------- Testimonials ---------- */
+    .reviews { background: var(--bg); padding: 112px 0; }
+    .reviews-head { max-width: 768px; display: flex; flex-direction: column; gap: 16px; }
+    .review-grid {
+      margin-top: 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 33px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .stars { display: flex; gap: 4px; color: var(--accent); }
+    .stars svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+    .review blockquote { color: var(--text); font-size: 16px; line-height: 26px; }
+    .review-author { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .author-name { font-family: var(--font-head); font-weight: 600; font-size: 16px; }
+    .author-loc { font-size: 14px; color: var(--muted); }
+
+    /* ---------- FAQ ---------- */
+    .faq { background: var(--bg-2); padding: 112px 0; }
+    .faq-wrap { max-width: 896px; margin: 0 auto; padding: 0 32px; }
+    .faq-head { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    .faq-list { margin-top: 48px; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 27px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-head);
+      font-weight: 600;
+      font-size: 18px;
+      color: var(--text);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform .2s ease;
+    }
+    .faq-item[open] .faq-toggle { transform: rotate(45deg); }
+    .faq-answer { padding: 0 24px 24px; color: var(--muted); font-size: 16px; line-height: 26px; }
+
+    /* ---------- Final CTA ---------- */
+    .final-cta { background: var(--bg); padding: 112px 0 96px; }
+    .final-inner { max-width: 768px; margin: 0 auto; text-align: center; padding: 0 32px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .timeline { display: flex; gap: 8px; align-items: center; width: 100%; max-width: 1054px; margin: 0 auto; }
+    .timeline span { height: 4px; border-radius: 9999px; background: var(--track); }
+    .timeline span.hot { background: var(--accent); }
+    .final-cta .h2 { font-size: 40px; }
+    .final-cta .lead { max-width: 571px; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 56px 0 0; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+    }
+    .footer-brand p { color: var(--muted); font-size: 15px; line-height: 24px; margin-top: 16px; max-width: 380px; }
+    .footer-col h4 { font-family: var(--font-head); font-weight: 600; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent-2); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a, .footer-col li { color: var(--muted); font-size: 15px; transition: color .15s ease; }
+    .footer-col a:hover { color: var(--text); }
+    .bottom-bar {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      .nav { gap: 22px; }
+      .hero h1 { font-size: 48px; line-height: 54px; }
+      .h2 { font-size: 34px; line-height: 40px; }
+    }
+    @media (max-width: 960px) {
+      .menu-toggle { display: inline-flex; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 8px 32px 16px;
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px solid var(--border); }
+      .nav a:last-child { border-bottom: none; }
+      .header-cta { display: none; }
+
+      .hero { padding: 72px 0; }
+      .hero .wrap { grid-template-columns: 1fr; }
+      .hero-copy, .hero-visual, .lead-copy, .lead-card, .offer-left, .offer-right { grid-column: 1 / -1; }
+      .hero-visual { margin-top: 16px; }
+      .stats-card { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(3) { border-left: none; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--border); }
+      .review-grid { grid-template-columns: 1fr; }
+      .offer { padding: 28px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      .faq-wrap, .final-inner { padding: 0 20px; }
+      .hero h1 { font-size: 38px; line-height: 44px; letter-spacing: -1px; }
+      .h2, .final-cta .h2 { font-size: 30px; line-height: 36px; }
+      .lead { font-size: 16px; line-height: 26px; }
+      .price { font-size: 48px; line-height: 52px; }
+      .hero-ctas .btn, .offer-cta .btn { width: 100%; justify-content: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .lead-card { padding: 22px; }
+      .engine-grid { grid-template-columns: 1fr; }
+      .stats-card { grid-template-columns: 1fr; }
+      .stat + .stat { border-left: none; border-top: 1px solid var(--border); }
+      .stat-num { font-size: 40px; line-height: 46px; }
+      .offer { padding: 22px; }
+      .stage { grid-template-columns: 1fr; }
+      .clips { flex-direction: row; }
+      .clip { flex: 1; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .faq-item summary { font-size: 16px; padding: 22px 18px; }
+      .faq-answer { padding: 0 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ 1. HEADER / NAVIGATION ============ -->
+  <header class="site-header" id="top">
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="Editors.cafe home">
+        <span class="brand-dot"></span>
+        <span>EDITORS.CAFE</span>
+      </a>
+
+      <nav class="nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#top">Home</a>
+        <a href="#stats">About</a>
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary header-cta">Let's Talk</a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ 2. HERO SECTION ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-copy">
+          <div class="pill">
+            <span class="dot"></span>
+            <span>Your Social Media Growth Partner</span>
+          </div>
+
+          <h1>
+            From <span class="accent">0 to Hero</span>.<br />
+            Let's Build Your<br />
+            Digital Presence.
+          </h1>
+
+          <p class="lead">
+            Posting content consistently but still not getting the attention you deserve? We help creators, entrepreneurs, and businesses grow through strategic content planning, engaging scripts, professional video editing, and complete content management.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">Book Your Free Strategy Call</a>
+            <a href="#services" class="btn btn-ghost">See How We Work</a>
+          </div>
+
+          <div class="hero-note">
+            <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>Your next big breakthrough could start with one video.</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="monitor">
+            <div class="monitor-bar">
+              <div class="lights">
+                <span class="light"></span>
+                <span class="light"></span>
+                <span class="light on"></span>
+                <span class="file-name">REEL_PROJECT_FINAL.MP4</span>
+              </div>
+              <span class="badge-mono"><span class="dot"></span>4K 60FPS</span>
+            </div>
+
+            <div class="stage">
+              <div class="preview">
+                <div class="preview-top">
+                  <span class="mono-label">REC • 00:14:22</span>
+                  <span class="tag">HOOK LOCKED</span>
+                </div>
+                <div class="preview-play">
+                  <div class="play-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#150a35"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <div class="caption">“Stop posting without a <em>growth system</em>”</div>
+              </div>
+
+              <div class="clips">
+                <div class="clip active">
+                  <span class="clip-label">01 HOOK</span>
+                  <div class="clip-track"><div class="clip-fill" style="width:80%"></div></div>
+                </div>
+                <div class="clip">
+                  <span class="clip-label">02 STORY</span>
+                  <div class="clip-track"><div class="clip-fill muted" style="width:60%"></div></div>
+                </div>
+                <div class="clip">
+                  <span class="clip-label">03 CTA</span>
+                  <div class="clip-track"><div class="clip-fill" style="width:50%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. ACHIEVEMENT / STATISTICS ============ -->
+    <section class="stats" id="stats">
+      <div class="wrap">
+        <div class="stats-head">
+          <span class="eyebrow">The results speak</span>
+          <h2 class="h2">Turning Content Into Real Growth.</h2>
+          <p class="lead">Great content isn't just about views. It's about building an audience that trusts you, engages with your brand, and takes action.</p>
+        </div>
+
+        <div class="stats-card">
+          <div class="stat">
+            <div class="stat-num">[599]+</div>
+            <div class="stat-label">Videos Edited</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">[25]+</div>
+            <div class="stat-label">Clients Served</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">[10]+</div>
+            <div class="stat-label">Million Views Generated</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">[100]%</div>
+            <div class="stat-label">Client Satisfaction</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. LEAD GENERATION FORM ============ -->
+    <section class="lead-section" id="contact">
+      <div class="wrap">
+        <div class="lead-copy">
+          <span class="eyebrow">Let's talk about your growth</span>
+          <h2 class="h2">Ready to Take Your Social Media Seriously?</h2>
+          <p class="lead">Tell us a little about your brand, your goals, and where you're currently struggling. We'll help you understand what your content needs to grow.</p>
+
+          <div class="engine">
+            <div class="engine-head">
+              <span class="eyebrow" style="color: var(--muted); font-size: 12px;">End-to-end growth engine</span>
+              <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+            </div>
+            <div class="engine-grid">
+              <div class="engine-item">
+                <svg class="icon icon-accent" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M14 4l6 6M20 4l-6 6"/></svg>
+                Growth Strategy
+              </div>
+              <div class="engine-item">
+                <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h10M17 14l4-4-2-2-4 4v2h2z"/></svg>
+                Short-Form Scripts
+              </div>
+              <div class="engine-item">
+                <svg class="icon icon-accent" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 5l-2 5M14 5l-2 5"/></svg>
+                Pro Video Editing
+              </div>
+              <div class="engine-item">
+                <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8"/></svg>
+                Full Management
+              </div>
+            </div>
+          </div>
+
+          <div class="trust">
+            <span class="trust-item">
+              <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3zM9 12l2 2 4-4"/></svg>
+              100% Custom Strategy
+            </span>
+            <span class="trust-item">
+              <svg class="icon icon-accent" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              Reply within 24 hours
+            </span>
+          </div>
+        </div>
+
+        <div class="lead-card">
+          <form class="form" id="leadForm" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="name">Your Name</label>
+                <input id="name" name="name" type="text" placeholder="Enter your full name" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" placeholder="you@brand.com" autocomplete="email" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="phone">WhatsApp Number</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              Let's Grow Together
+              <svg class="icon" viewBox="0 0 24 24" style="color: var(--bg);"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-note">No pressure. No complicated process. Just a conversation about your growth.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. ₹1 SOCIAL MEDIA AUDIT ============ -->
+    <section class="audit" id="audit">
+      <div class="wrap">
+        <div class="audit-head">
+          <span class="eyebrow">A small investment. A bigger perspective.</span>
+          <h2 class="h2">Your Social Media<br />Deserves a Second Look.</h2>
+          <p class="lead">Not getting enough views? Struggling with engagement? Or simply unsure what to post next? Get your social media profile professionally audited for just <strong style="color: var(--text);">₹1</strong>.</p>
+        </div>
+
+        <div class="offer">
+          <div class="offer-left">
+            <div class="offer-price">
+              <span class="price">₹1</span>
+              <span class="offer-kicker">Professional Profile Audit</span>
+            </div>
+
+            <div>
+              <h3 class="checklist-title">What you'll get:</h3>
+              <ul class="checklist">
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M8 12l3 3 5-6" stroke="#150a35" stroke-width="2.2"/></svg>
+                  Profile and content analysis
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M8 12l3 3 5-6" stroke="#150a35" stroke-width="2.2"/></svg>
+                  Video editing and presentation feedback
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M8 12l3 3 5-6" stroke="#150a35" stroke-width="2.2"/></svg>
+                  Content strategy recommendations
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M8 12l3 3 5-6" stroke="#150a35" stroke-width="2.2"/></svg>
+                  Ideas to improve audience engagement
+                </li>
+                <li>
+                  <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M8 12l3 3 5-6" stroke="#150a35" stroke-width="2.2"/></svg>
+                  Personalized growth suggestions
+                </li>
+              </ul>
+            </div>
+
+            <div class="offer-cta">
+              <a class="btn btn-primary"
+                 href="https://payments.cashfree.com/forms/getaudit"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Get My ₹1 Audit
+                <svg class="icon" viewBox="0 0 24 24" style="color: var(--bg);"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <small>Stop guessing. Start growing with a clear direction.</small>
+            </div>
+          </div>
+
+          <div class="offer-right" aria-hidden="true">
+            <div class="scorecard">
+              <div class="sc-head">
+                <div class="sc-title">
+                  <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V11M12 17V7M16 17v-4"/></svg>
+                  Audit Scorecard
+                </div>
+                <span class="badge-mono">ACTIONABLE REPORT</span>
+              </div>
+
+              <div class="bars">
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Hook &amp; First 3s Retention</span><strong>Opportunity</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Visual Pacing &amp; Edits</span><strong class="plain">Optimizable</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:60%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Bio &amp; Funnel Clarity</span><strong>High Impact</strong></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
+                </div>
+              </div>
+
+              <div class="chart">
+                <div class="chart-head">
+                  <span class="mono-label">PROJECTED ENGAGEMENT LIFT</span>
+                  <svg class="icon icon-accent" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </div>
+                <div class="chart-bars">
+                  <span style="height:31%"></span>
+                  <span class="m1" style="height:44%"></span>
+                  <span style="height:38%"></span>
+                  <span class="m1" style="height:63%"></span>
+                  <span class="m2" style="height:75%"></span>
+                  <span class="m3" style="height:100%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. CLIENT REVIEWS ============ -->
+    <section class="reviews" id="reviews">
+      <div class="wrap">
+        <div class="reviews-head">
+          <span class="eyebrow">Don't just take our word for it</span>
+          <h2 class="h2">Real People. Real Experiences.</h2>
+          <p class="lead">The best reward isn't just creating great videos. It's seeing our clients become more confident, consistent, and successful with their content.</p>
+        </div>
+
+        <div class="review-grid">
+          <article class="review">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              </div>
+              <blockquote style="margin-top: 16px;">"The entire content process has become so much easier. From planning to editing, everything is handled professionally. Really happy with the experience!"</blockquote>
+            </div>
+            <div class="review-author">
+              <div class="avatar"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+              <div>
+                <div class="author-name">[Jon victor]</div>
+                <div class="author-loc">[From USA]</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              </div>
+              <blockquote style="margin-top: 16px;">"I was struggling to maintain consistency with my content. Their team understood my vision and helped me create videos that actually connect with my audience."</blockquote>
+            </div>
+            <div class="review-author">
+              <div class="avatar"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+              <div>
+                <div class="author-name">[ Williams henry ]</div>
+                <div class="author-loc">[From Newyork]</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="review">
+            <div>
+              <div class="stars" aria-label="5 out of 5 stars">
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              </div>
+              <blockquote style="margin-top: 16px;">"Great communication, creative editing, and a clear understanding of social media. It's been a really smooth experience working with them."</blockquote>
+            </div>
+            <div class="review-author">
+              <div class="avatar"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+              <div>
+                <div class="author-name">[ Mary jonson ]</div>
+                <div class="author-loc">[From italy]</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="faq-wrap">
+        <div class="faq-head">
+          <span class="eyebrow">Need to know more?</span>
+          <h2 class="h2">Got Questions? We've Got Answers.</h2>
+        </div>
+
+        <div class="faq-list" id="services">
+          <details class="faq-item" open>
+            <summary>What services do you provide? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">We offer complete social media content solutions, including content strategy, scripting, professional video editing, content planning, and social media management.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Which platforms do you work with? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">We work with the platforms where your audience already is, including Instagram, YouTube, and other short-form video channels.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Do I need to provide the video footage? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">Not always. If you already have footage, we can edit it. If not, we can help plan and script content that you record or we can guide you through the process.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Can you help me grow from zero followers? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">Yes. We build a clear content system from the ground up, so you know what to post, how to hook viewers, and how to stay consistent.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you also provide scripting and content ideas? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">Yes. Scripting and content ideation are core parts of what we do, tailored to your brand, goals, and audience.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How does the ₹1 Social Media Audit work? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">Pay ₹1 using the "Get My ₹1 Audit" button. We review your social media profile and content, then send you a scorecard with actionable recommendations.</div>
+          </details>
+          <details class="faq-item">
+            <summary>How do we get started? <span class="faq-toggle"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+            <div class="faq-answer">Fill in the form above or book a free strategy call. We'll reply within 24 hours to understand your goals and suggest the best next step.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. FINAL CTA ============ -->
+    <section class="final-cta">
+      <div class="final-inner">
+        <div class="timeline" aria-hidden="true">
+          <span style="width:32px"></span>
+          <span style="width:64px"></span>
+          <span style="width:24px"></span>
+          <span style="width:64px"></span>
+          <span style="width:24px"></span>
+          <span class="hot" style="width:48px"></span>
+        </div>
+        <h2 class="h2">Let's Make Your Brand Impossible to Ignore.</h2>
+        <p class="lead">Your audience is already scrolling. Let's give them a reason to stop.</p>
+        <a href="#contact" class="btn btn-primary">
+          Let's Start Growing
+          <svg class="icon" viewBox="0 0 24 24" style="color: var(--bg);"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 9. FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand">
+            <span class="brand-dot"></span>
+            <span>[ EDITORS.CAFE ]</span>
+          </a>
+          <p>We help creators, entrepreneurs, and businesses turn ordinary content into meaningful social media growth through strategy, storytelling, and professional video editing.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#top">Home</a></li>
+            <li><a href="#stats">About Us</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#reviews">Client Reviews</a></li>
+            <li><a href="#faq">FAQs</a></li>
+            <li><a href="#contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Our Services</h4>
+          <ul>
+            <li>Social Media Strategy</li>
+            <li>Video Editing</li>
+            <li>Scriptwriting</li>
+            <li>Content Creation</li>
+            <li>Social Media Management</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>Email: [Your Email]</li>
+            <li>WhatsApp: [Your WhatsApp Number]</li>
+            <li>Instagram: [Your Instagram Link]</li>
+            <li>YouTube: [Your YouTube Link]</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <span>Copyright © 2026 [Editors.cafe]. All Rights Reserved.</span>
+        <span>Made for creators. Built for growth.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ----- Mobile menu toggle -----
+    const menuToggle = document.getElementById('menuToggle');
+    const primaryNav = document.getElementById('primaryNav');
+    menuToggle.addEventListener('click', () => {
+      const open = primaryNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    primaryNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ----- Lead form -----
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyZqi-6FKXjP7T96fd-DzKYRrXU5NySe_YLA7BNW0T6yFXZc3xmGOS0MGb3TdlOKmPXjQ/exec";
+
+    const form = document.getElementById('leadForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('formStatus');
+
+    function setStatus(message, type) {
+      statusEl.textContent = message;
+      statusEl.className = 'form-status ' + (type || '');
+    }
+
+    function showSuccess() {
+      setStatus("Thanks! We'll reply within 24 hours.", 'ok');
+      form.reset();
+      submitBtn.disabled = false;
+    }
+
+    function showError() {
+      setStatus('Something went wrong. Please try again.', 'err');
+      submitBtn.disabled = false;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      if (!name || !email || !phone) {
+        setStatus('Please fill in your name, email, and WhatsApp number.', 'err');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('Please enter a valid email address.', 'err');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      setStatus('Sending...', '');
+
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+
+      fetch(url, { method: "GET", mode: "no-cors" })
+        .then(() => showSuccess())
+        .catch(() => showError());
+    });
+  </script>
+</body>
+</html>
